@@ -1,83 +1,270 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ClearBrief - Scope Creep Prevention</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */ globalThis.tailwind = globalThis.tailwind || {}; globalThis.tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'priority-high': '#EF4444', 'priority-medium': '#F59E0B', 'priority-low': '#10B981', 'light-primary': '#004AC6', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#2563EB', 'light-secondary': '#495C95', 'light-secondary-container': '#ACBFFF', 'light-surface': '#FAF8FF', 'light-on-surface': '#191B23', 'light-surface-container': '#EDEDF9' } }, fontFamily: { display: ['"Inter"', 'sans-serif'], body: ['"Inter"', 'sans-serif'] }, fontSize: { 'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }], 'body-md': ['14px', { lineHeight: '21px' }], 'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }] }, spacing: { 'gutter-md': '8px', 'gutter-lg': '12px', 'gutter-xl': '24px' } } }; if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;</script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1; } [hidden] { display: none !important; }</style>
-    <link rel="stylesheet" href="styles.css">
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project View — ClearBrief</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9dead7cc3c8353a3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'priority-high': '#EF4444',
+        'priority-medium': '#F59E0B',
+        'priority-low': '#10B981',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-    <div class="min-h-screen flex flex-col lg:flex-row">
-        <!-- Sidebar -->
-        <aside class="w-full lg:w-72 shrink-0 bg-light-surface-container border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-xl flex flex-col">
-            <div class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
-                <h1 class="font-display text-title-lg text-light-on-surface">ClearBrief</h1>
-                <button onclick="toggleSidebar()" class="text-light-on-surface-variant">↺</button>
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Shared Left Sidebar -->
+    <aside class="w-full lg:w-72 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </span>
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">ClearBrief</span>
+          </a>
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">History</span>
+        </div>
+
+        <nav aria-label="Project list" class="flex flex-col gap-gutter-md">
+          <a href="#project-1" class="block bg-light-surface-container-lowest border-2 border-light-primary rounded p-gutter-md shadow-sm">
+            <div class="flex items-start justify-between gap-gutter-sm mb-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Fintech SaaS Landing Page</h3>
+              <span class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">In Progress</span>
             </div>
-            <div id="history-list" class="flex-1 overflow-y-auto">
-                <div id="no-history" class="text-center py-gutter-xl text-light-on-surface-variant">No conversations yet</div>
+            <span class="font-body text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Dec 30, 2026</span>
+          </a>
+          <a href="../dashboard/Dashboard.html" class="block bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex items-start justify-between gap-gutter-sm mb-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Client Portal Onboarding</h3>
+              <span class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">New</span>
             </div>
-            <div class="pt-gutter-xl border-t border-light-outline-variant">
-                <span class="font-label text-label-md text-light-on-surface-variant">History</span>
+            <span class="font-body text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Dec 28, 2026</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <a href="../team-members/TeamMembersModal.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">group</span>
+          <span data-design-text-token="label-md">Team</span>
+        </a>
+        <a href="../settings/Settings.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Project Main Content -->
+    <main class="flex-1 p-gutter-xl md:p-section max-w-5xl mx-auto w-full flex flex-col gap-gutter-xl">
+
+      <!-- Project-Specific Header -->
+      <header class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Fintech SaaS Landing Page</h1>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">In Progress</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+            Created Dec 30, 2026 · 3 team members · 2 clarification rounds
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex -space-x-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5TjJBYanKwe6QSMmRZ0P72l0Rx0aP5RJa-qjbY3hF-oIR-6QhkEoHqRlo8JfC_wf0Qm6GbhH9DjvU2940IIq8AFHigcEA3QzuUfYSrK4ldzomyxUnFlHtwEDbINzquXbSqNRfP4v4ad59z0nJ1WZDmd4_E7fEiJVbf9xc4QTfQpTAVIFepnP9GiRtLcDzuSbJcFqm4ZCbELOXtWP_8uPa88A_o0MXJKOfG_m4ooLS8k3aPBE" alt="Jordan Alvarez" class="w-8 h-8 rounded-full object-cover ring-2 ring-light-surface-container-lowest" data-stitch-original-src="f20d6299cb104e9f===../../images/avatar_jordan.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlZKadxRftd2H8uH5TvjCjzoekecxsH1DUaUrVeF22aESXnAxk8s66-PBQM7n6jXOK6TONpQe2xauzyod9HLCRsRjMCDGvPe3rH1_N47SgGxRGrmJo4kth2TDH27NJH-rkWNf9Xhf00mIhCsOrcF3lipDQLhdTRhPeJNLLTbMDjTLQuNgwHstLyjdX9RqSfDZvBA7ez9MRqjPHFUizceFREnbVLDVkn0M6Gskgu0N89hUXVg" alt="Priya Nair" class="w-8 h-8 rounded-full object-cover ring-2 ring-light-surface-container-lowest" data-stitch-original-src="3e8f42ea87ee0662===../../images/avatar_priya.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgbFt8ndXrbujM8CeDghmfmcPL9Sv7aQPRDbH28i2anASAMI3sec0VP_dZx9rknyHrYbRXz8RyNLwnLhERx3zmJRpevLw-nfYW0Z8eCJ1IGgEjm8WHvMHP_huIsTxnuaZntr5tTkZlzr_M5x6_byNb9JiWMySbJObV9LE5mNPqOObl-pZK5FS2vgyvgomAIOOFQFBJaDshHcx2tGnVKAIuzGlutc69pMoUnc5JkQt2qfGLmUV3" alt="Marcus Chen" class="w-8 h-8 rounded-full object-cover ring-2 ring-light-surface-container-lowest" data-stitch-original-src="dd09b441b19e2ff0===../../images/avatar_marcus.jpg">
+          </div>
+
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+            <span data-design-text-token="label-lg">Share</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Evolution Across Rounds -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Clarification Discussions &amp; Evolution</h2>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Round 2 · Jordan Alvarez</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Dec 30, 2026 · 2:14 PM</span>
             </div>
-        </aside>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Resolved &#34;ASAP&#34; → Initially said 2-3 weeks → now agreed: 10 business days from kickoff.
+            </p>
+          </div>
 
-        <!-- Main Content -->
-        <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
-            <div id="messages" class="flex-1 max-w-3xl">
-                <div id="original-request" class="mb-gutter-lg">
-                    <h2 class="font-display text-title-lg text-light-on-surface mb-gutter-sm">What you wrote:</h2>
-                    <textarea id="request-input" class="w-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md" rows="3">Build a modern website ASAP with fast loading</textarea>
-                </div>
-
-                <div id="client-view" class="mb-gutter-lg">
-                    <h2 class="font-display text-title-lg text-light-on-surface mb-gutter-sm">What the Client Will Hear:</h2>
-                    <div id="client-hear-content" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md font-body text-body-md">
-                        <em>Clarification required first</em>
-                    </div>
-                </div>
-
-                <div id="quiz-container" class="mb-gutter-lg">
-                    <h2 class="font-display text-title-lg text-light-on-surface mb-gutter-md">When you say "ASAP", do you mean:</h2>
-                    <div id="quiz-buttons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
-                        <button type="button" class="quiz-btn flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest border-2 border-priority-low text-priority-low font-label text-label-lg hover:bg-priority-low/10">
-                            <span>1 week</span>
-                        </button>
-                        <button type="button" class="quiz-btn flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest border-2 border-priority-medium text-priority-medium font-label text-label-lg hover:bg-priority-medium/10">
-                            <span class="material-symbols-outlined text-title-md">schedule</span>
-                            <span>3 days</span>
-                        </button>
-                        <button type="button" class="quiz-btn flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest border-2 border-priority-high text-priority-high font-label text-label-lg font-semibold hover:bg-priority-high/10">
-                            <span>1 day</span>
-                        </button>
-                        <button type="button" class="quiz-btn flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest border-2 border-light-primary text-light-primary font-label text-label-lg hover:bg-light-primary-container/10">
-                            <span>Other - specify</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div id="email-draft" class="mb-gutter-lg">
-                    <h2 class="font-display text-title-lg text-light-on-surface mb-gutter-md">Email Draft</h2>
-                    <textarea id="email-content" class="w-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md" rows="6">Subject: Project Brief Confirmation
-
-Based on our conversation:
-- ASAP timeline: TBD
-
-Please confirm these interpretations are correct.</textarea>
-                </div>
-
-                <button id="lock-btn" class="px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
-                    Lock Agreement &amp; Download .txt
-                </button>
+          <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Round 1 · Priya Nair</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Dec 30, 2026 · 1:40 PM</span>
             </div>
-        </main>
-    </div>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Clarified &#34;modern, simple, fast, mobile&#34; → 1-page responsive layout (390px+), sub-2s load, WCAG AA.
+            </p>
+          </div>
+        </div>
+      </section>
 
+      <!-- Download Project Receipt -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Project Receipt</h2>
+          <code class="font-mono text-mono-md text-light-on-surface-variant break-all" data-design-text-token="mono-md">SHA-256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code>
+        </div>
+        <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg">Download Receipt (.txt)</span>
+        </button>
+      </section>
+
+    </main>
     <script src="app.js"></script>
-</body>
+  </body>
 </html>
