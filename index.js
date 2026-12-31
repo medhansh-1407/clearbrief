@@ -23,10 +23,10 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve static files from frontend directory (ClearBrief app)
+// Serve frontend static files (CSS, JS, etc.)
 app.use(express.static(path.join(__dirname, 'frontend'), { extensions: ['html', 'css', 'js'] }));
 
-// Health check
+// Health check - serve working HTML at root
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
 });
