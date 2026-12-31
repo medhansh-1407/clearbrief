@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ClearBrief</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9dead7cc3c8353a3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'priority-high': '#EF4444',
+        'priority-medium': '#F59E0B',
+        'priority-low': '#10B981',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Left Sidebar -->
+    <aside class="w-full lg:w-72 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Logo + History Title -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </span>
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">ClearBrief</span>
+          </div>
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">History</span>
+        </div>
+
+        <!-- Search Input -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search requests..." aria-label="Search past requests" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </label>
+
+        <!-- List of Past Requests -->
+        <nav aria-label="Past requests" class="flex flex-col gap-gutter-md">
+          <!-- Active Card -->
+          <a href="#request-1" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block bg-light-surface-container-lowest border-2 border-light-primary rounded p-gutter-md shadow-sm">
+            <div class="flex items-start justify-between gap-gutter-sm mb-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Fintech SaaS Landing Page</h3>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">In Progress</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm mt-gutter-sm">
+              <span class="font-body text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Dec 30, 2026</span>
+              <div class="flex -space-x-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5TjJBYanKwe6QSMmRZ0P72l0Rx0aP5RJa-qjbY3hF-oIR-6QhkEoHqRlo8JfC_wf0Qm6GbhH9DjvU2940IIq8AFHigcEA3QzuUfYSrK4ldzomyxUnFlHtwEDbINzquXbSqNRfP4v4ad59z0nJ1WZDmd4_E7fEiJVbf9xc4QTfQpTAVIFepnP9GiRtLcDzuSbJcFqm4ZCbELOXtWP_8uPa88A_o0MXJKOfG_m4ooLS8k3aPBE" alt="Jordan Alvarez" class="w-6 h-6 rounded-full object-cover ring-2 ring-light-surface-container-lowest" data-stitch-original-src="f20d6299cb104e9f===../../images/avatar_jordan.jpg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlZKadxRftd2H8uH5TvjCjzoekecxsH1DUaUrVeF22aESXnAxk8s66-PBQM7n6jXOK6TONpQe2xauzyod9HLCRsRjMCDGvPe3rH1_N47SgGxRGrmJo4kth2TDH27NJH-rkWNf9Xhf00mIhCsOrcF3lipDQLhdTRhPeJNLLTbMDjTLQuNgwHstLyjdX9RqSfDZvBA7ez9MRqjPHFUizceFREnbVLDVkn0M6Gskgu0N89hUXVg" alt="Priya Nair" class="w-6 h-6 rounded-full object-cover ring-2 ring-light-surface-container-lowest" data-stitch-original-src="3e8f42ea87ee0662===../../images/avatar_priya.jpg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgbFt8ndXrbujM8CeDghmfmcPL9Sv7aQPRDbH28i2anASAMI3sec0VP_dZx9rknyHrYbRXz8RyNLwnLhERx3zmJRpevLw-nfYW0Z8eCJ1IGgEjm8WHvMHP_huIsTxnuaZntr5tTkZlzr_M5x6_byNb9JiWMySbJObV9LE5mNPqOObl-pZK5FS2vgyvgomAIOOFQFBJaDshHcx2tGnVKAIuzGlutc69pMoUnc5JkQt2qfGLmUV3" alt="Marcus Chen" class="w-6 h-6 rounded-full object-cover ring-2 ring-light-surface-container-lowest" data-stitch-original-src="dd09b441b19e2ff0===../../images/avatar_marcus.jpg">
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 2 -->
+          <a href="../project-view/ProjectView.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex items-start justify-between gap-gutter-sm mb-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Client Portal Onboarding</h3>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">New</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm mt-gutter-sm">
+              <span class="font-body text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Dec 28, 2026</span>
+              <div class="flex -space-x-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5TjJBYanKwe6QSMmRZ0P72l0Rx0aP5RJa-qjbY3hF-oIR-6QhkEoHqRlo8JfC_wf0Qm6GbhH9DjvU2940IIq8AFHigcEA3QzuUfYSrK4ldzomyxUnFlHtwEDbINzquXbSqNRfP4v4ad59z0nJ1WZDmd4_E7fEiJVbf9xc4QTfQpTAVIFepnP9GiRtLcDzuSbJcFqm4ZCbELOXtWP_8uPa88A_o0MXJKOfG_m4ooLS8k3aPBE" alt="Jordan Alvarez" class="w-6 h-6 rounded-full object-cover ring-2 ring-light-surface-container-lowest" data-stitch-original-src="f20d6299cb104e9f===../../images/avatar_jordan.jpg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgbFt8ndXrbujM8CeDghmfmcPL9Sv7aQPRDbH28i2anASAMI3sec0VP_dZx9rknyHrYbRXz8RyNLwnLhERx3zmJRpevLw-nfYW0Z8eCJ1IGgEjm8WHvMHP_huIsTxnuaZntr5tTkZlzr_M5x6_byNb9JiWMySbJObV9LE5mNPqOObl-pZK5FS2vgyvgomAIOOFQFBJaDshHcx2tGnVKAIuzGlutc69pMoUnc5JkQt2qfGLmUV3" alt="Marcus Chen" class="w-6 h-6 rounded-full object-cover ring-2 ring-light-surface-container-lowest" data-stitch-original-src="dd09b441b19e2ff0===../../images/avatar_marcus.jpg">
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 3 -->
+          <a href="../project-view/ProjectView.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex items-start justify-between gap-gutter-sm mb-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Q1 Mobile Checkout Audit</h3>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm mt-gutter-sm">
+              <span class="font-body text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Dec 21, 2026</span>
+              <div class="flex -space-x-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlZKadxRftd2H8uH5TvjCjzoekecxsH1DUaUrVeF22aESXnAxk8s66-PBQM7n6jXOK6TONpQe2xauzyod9HLCRsRjMCDGvPe3rH1_N47SgGxRGrmJo4kth2TDH27NJH-rkWNf9Xhf00mIhCsOrcF3lipDQLhdTRhPeJNLLTbMDjTLQuNgwHstLyjdX9RqSfDZvBA7ez9MRqjPHFUizceFREnbVLDVkn0M6Gskgu0N89hUXVg" alt="Priya Nair" class="w-6 h-6 rounded-full object-cover ring-2 ring-light-surface-container-lowest" data-stitch-original-src="3e8f42ea87ee0662===../../images/avatar_priya.jpg">
+              </div>
+            </div>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Team & Settings -->
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <a href="../team-members/TeamMembersModal.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">group</span>
+          <span data-design-text-token="label-md">Team</span>
+        </a>
+
+        <a href="../settings/Settings.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-gutter-xl md:p-section max-w-5xl mx-auto w-full flex flex-col gap-gutter-xl">
+
+      <!-- Section 1: Original Request -->
+      <section aria-labelledby="section-1-title" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h1 id="section-1-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">What you wrote:</h1>
+          <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-md">Edit</span>
+          </button>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md rounded-tl-sm p-gutter-lg shadow-sm max-w-3xl">
+          <p class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">
+            &#34;Hey team, we need a modern, simple, fast, mobile landing page for our Q1 launch. Ideally ready ASAP—maybe 2-3 weeks?&#34;
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 2: Client Mirror View -->
+      <section aria-labelledby="section-2-title" class="flex flex-col gap-gutter-md">
+        <h2 id="section-2-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Client Mirror View</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Left: What You Wrote -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">What You Wrote</h3>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Original</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface leading-relaxed" data-design-text-token="body-md">
+              We need a
+              <button type="button" class="inline-flex items-center px-gutter-sm py-0.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-primary-container font-label text-label-md">modern</button>,
+              <button type="button" class="inline-flex items-center px-gutter-sm py-0.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-primary-container font-label text-label-md">simple</button>,
+              <button type="button" class="inline-flex items-center px-gutter-sm py-0.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-primary-container font-label text-label-md">fast</button>,
+              <button type="button" class="inline-flex items-center px-gutter-sm py-0.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-primary-container font-label text-label-md">mobile</button>
+              landing page for our Q1 launch. Ideally ready
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded border border-priority-high bg-light-surface-container-lowest text-light-error font-label text-label-md">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">warning</span>
+                ASAP
+              </span>—maybe 2-3 weeks?
+            </p>
+          </article>
+
+          <!-- Right: What the Client Will Hear -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-primary rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">What the Client Will Hear</h3>
+              <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Clarified</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface leading-relaxed" data-design-text-token="body-md">
+              We will deliver a responsive 1-page launch site (hero, 3 feature blocks, signup form) meeting WCAG AA &amp; sub-2s load targets, with final handoff in <strong class="font-label text-light-primary">10 business days</strong> from kickoff.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: Forced-Choice Quiz -->
+      <section aria-labelledby="section-3-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Clarification 1 of 2</span>
+          <h2 id="section-3-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+            When you say &#39;ASAP&#39;, do you mean:
+          </h2>
+        </div>
+
+        <!-- 4-button Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <!-- [1 day] Red line - high priority -->
+          <button type="button" class="flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest border-2 border-priority-high text-light-on-surface font-label text-label-lg hover:bg-priority-high/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-priority-high transition-colors duration-state-change">
+            <span class="line-through decoration-priority-high decoration-2" data-design-text-token="label-lg">1 day</span>
+          </button>
+
+          <!-- [3 days] Orange + clock - mid priority -->
+          <button type="button" class="flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest border-2 border-priority-medium text-light-on-surface font-label text-label-lg hover:bg-priority-medium/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-priority-medium transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-priority-medium" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-lg">3 days</span>
+          </button>
+
+          <!-- [1 week] Green - low priority -->
+          <button type="button" class="flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest border-2 border-priority-low text-light-on-surface font-label text-label-lg hover:bg-priority-low/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-priority-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">1 week</span>
+          </button>
+
+          <!-- [Other - specify] Blue outline -->
+          <button id="open-other-modal" type="button" class="flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest border-2 border-light-primary-container text-light-primary font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Other - specify</span>
+          </button>
+        </div>
+
+        <div>
+          <button type="button" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface underline underline-offset-4" data-design-text-token="label-md">
+            Skip with warning
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 5: Email Draft Generator -->
+      <section aria-labelledby="section-5-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 id="section-5-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Email Draft</h2>
+          <button id="toggle-history-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span data-design-text-token="label-md">Conversation History (2 rounds)</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Collapsible Conversation History Sidebar -->
+          <div id="history-panel" class="lg:col-span-4 bg-light-surface-container-low rounded p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-md">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Clarification Rounds</h3>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant">
+                <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                  <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Round 2 · Jordan A.</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">2:14 PM</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Locked timeline to 10 business days.</p>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant">
+                <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Round 1 · Priya N.</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">1:40 PM</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Defined &#34;mobile&#34; as 390px responsive.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable Email Textarea -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">trending_flat</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+                Initially said 2-3 weeks → now agreed: 10 days
+              </span>
+            </div>
+
+            <textarea rows="6" aria-label="Editable client email draft" class="w-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">Hi Alex,
+
+Thanks for sending over the Q1 launch request. To make sure we hit your launch window with zero surprises, here is our confirmed scope:
+
+• Deliverable: Responsive 1-page launch site (Hero, 3 feature blocks, signup form)
+• Timeline: Initially said 2-3 weeks → now agreed: 10 business days from kickoff
+• Performance: Mobile-first (390px+) and WCAG AA compliant
+
+Reply &#34;Confirmed&#34; or lock the receipt below so we can start right away.</textarea>
+
+            <div class="flex justify-end">
+              <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+                <span data-design-text-token="label-lg">Edit for client</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Agreement Section -->
+      <section aria-labelledby="section-6-title" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="section-6-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Finalize &amp; Lock Agreement</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Create a timestamped SHA-256 receipt and downloadable .txt record for both parties.
+          </p>
+        </div>
+
+        <button id="open-lock-modal" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-lg">Lock Agreement</span>
+        </button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Section 4: Other Specify Modal -->
+  <dialog id="other-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="other-modal-title" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg border border-light-outline-variant shadow-xl p-gutter-xl w-full max-w-lg backdrop:bg-light-scrim/50">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+      <div>
+        <h2 id="other-modal-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Specify Custom Timeline</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Define your exact deadline and attach supporting context.</p>
+      </div>
+      <button id="close-other-modal" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-gutter-lg mb-gutter-xl">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Custom definition</span>
+        <textarea rows="3" placeholder="e.g., 10 business days after brand assets are delivered" class="w-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none"></textarea>
+      </label>
+
+      <!-- Drag & Drop File Upload -->
+      <div class="border-2 border-dashed border-light-outline-variant rounded-md p-gutter-lg text-center bg-light-surface-container-low flex flex-col items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">upload_file</span>
+        <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Drag &amp; drop or click to browse</p>
+        <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Supports .txt, .md, .png, .jpg, .pdf</p>
+      </div>
+
+      <!-- Uploaded File Preview -->
+      <div class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">description</span>
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">q1-launch-milestones.pdf</span>
+        </div>
+        <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">248 KB</span>
+      </div>
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-md">
+      <button id="cancel-other-modal" type="button" class="px-gutter-lg py-gutter-sm rounded border border-light-outline-variant text-light-on-surface font-label text-label-lg">
+        <span data-design-text-token="label-lg">Cancel</span>
+      </button>
+      <button id="save-other-modal" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Save Selection</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Section 6: Lock Agreement Modal -->
+  <dialog id="lock-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="lock-modal-title" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg border border-light-outline-variant shadow-xl p-gutter-xl w-full max-w-lg backdrop:bg-light-scrim/50">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+      <div>
+        <h2 id="lock-modal-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Lock Scope Agreement</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Summary &amp; SHA-256 verification receipt.</p>
+      </div>
+      <button id="close-lock-modal" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-gutter-md mb-gutter-xl">
+      <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+        <p class="font-label text-label-sm text-light-on-surface-variant mb-gutter-xs" data-design-text-token="label-sm">SHA-256 Hash</p>
+        <code class="font-mono text-mono-md text-light-on-surface break-all" data-design-text-token="mono-md">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code>
+      </div>
+
+      <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+        <input type="checkbox" checked class="w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+        <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Generate TXT Receipt</span>
+      </label>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span data-design-text-token="label-md">Download .txt</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-light-on-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+          <span data-design-text-token="label-md">Copy hash</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-light-on-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+          <span data-design-text-token="label-md">Share</span>
+        </button>
+      </div>
+    </div>
+
+    <footer class="flex items-center justify-between gap-gutter-md">
+      <button type="button" class="font-label text-label-md text-light-on-surface-variant hover:underline" data-design-text-token="label-md">
+        Skip with warning
+      </button>
+      <button id="done-lock-modal" type="button" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Done</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    const otherModal = document.getElementById('other-modal');
+    document.getElementById('open-other-modal').addEventListener('click', () => otherModal.showModal());
+    document.getElementById('close-other-modal').addEventListener('click', () => otherModal.close());
+    document.getElementById('cancel-other-modal').addEventListener('click', () => otherModal.close());
+    document.getElementById('save-other-modal').addEventListener('click', () => otherModal.close());
+
+    const lockModal = document.getElementById('lock-modal');
+    document.getElementById('open-lock-modal').addEventListener('click', () => lockModal.showModal());
+    document.getElementById('close-lock-modal').addEventListener('click', () => lockModal.close());
+    document.getElementById('done-lock-modal').addEventListener('click', () => lockModal.close());
+
+    const historyBtn = document.getElementById('toggle-history-btn');
+    const historyPanel = document.getElementById('history-panel');
+    historyBtn.addEventListener('click', () => historyPanel.classList.toggle('hidden'));
+  </script>
+
+
+</body></html>

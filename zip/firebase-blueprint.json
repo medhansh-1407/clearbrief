@@ -1,0 +1,383 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated user profile and workspace preferences (private PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "company": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "defaultPreset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "autoLockTimer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "company",
+        "theme",
+        "defaultPreset",
+        "autoLockTimer",
+        "workspaceId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Team workspace container for shared client briefs.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "createdAt", "updatedAt"]
+    },
+    "WorkspaceMember": {
+      "title": "WorkspaceMember",
+      "description": "Membership record controlling access to a workspace and its projects.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Admin", "Member"]
+        },
+        "avatarKey": {
+          "type": "string",
+          "enum": ["jordan", "priya", "marcus", "initials"]
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "avatarKey", "joinedAt"]
+    },
+    "WorkspaceInvite": {
+      "title": "WorkspaceInvite",
+      "description": "Invitation sent to a teammate email address with expiry metadata.",
+      "type": "object",
+      "properties": {
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Admin", "Member"]
+        },
+        "invitedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "revoked"]
+        },
+        "expiresAtLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "workspaceId",
+        "email",
+        "role",
+        "invitedBy",
+        "status",
+        "expiresAtLabel",
+        "createdAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Client brief request, clarification state, email draft, and locked SHA-256 receipt.",
+      "type": "object",
+      "properties": {
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "In Progress", "Completed"]
+        },
+        "dateLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "originalRequest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "clientHearSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "initialTimeline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "agreedTimeline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "emailDraft": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 5000
+        },
+        "sha256Hash": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "lockedAtLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "skipWarningCount": {
+          "type": "number"
+        },
+        "assignedMemberKeys": {
+          "type": "array"
+        },
+        "resolvedTerms": {
+          "type": "object"
+        },
+        "attachmentNames": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "workspaceId",
+        "ownerId",
+        "title",
+        "status",
+        "dateLabel",
+        "originalRequest",
+        "clientHearSummary",
+        "initialTimeline",
+        "agreedTimeline",
+        "emailDraft",
+        "sha256Hash",
+        "locked",
+        "lockedAtLabel",
+        "skipWarningCount",
+        "assignedMemberKeys",
+        "resolvedTerms",
+        "attachmentNames",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClarificationRound": {
+      "title": "ClarificationRound",
+      "description": "Immutable log entry capturing a single clarification round decision.",
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roundNumber": {
+          "type": "number"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "timeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "projectId",
+        "workspaceId",
+        "authorId",
+        "roundNumber",
+        "authorName",
+        "timeLabel",
+        "summary",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account profile, preferences, and active workspace reference."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Team workspace root document."
+    },
+    "/workspaces/{workspaceId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/WorkspaceMember" },
+      "description": "Workspace member roster used for RBAC checks."
+    },
+    "/workspaces/{workspaceId}/invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/WorkspaceInvite" },
+      "description": "Pending and historical workspace invitations."
+    },
+    "/workspaces/{workspaceId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Shared client briefs with clarification state, email draft, and locked receipt."
+    },
+    "/workspaces/{workspaceId}/projects/{projectId}/rounds/{roundId}": {
+      "schema": { "$ref": "#/entities/ClarificationRound" },
+      "description": "Historical clarification discussion rounds for a project brief."
+    }
+  }
+}

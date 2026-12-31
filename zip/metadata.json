@@ -1,0 +1,6 @@
+{
+  "name": "ClearBrief",
+  "description": "Transform vague client requests into clear, locked project briefs with client mirror views, forced-choice clarifications, email drafts, and SHA-256 scope receipts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

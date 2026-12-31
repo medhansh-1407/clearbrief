@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Members — ClearBrief</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9dead7cc3c8353a3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'priority-high': '#EF4444',
+        'priority-medium': '#F59E0B',
+        'priority-low': '#10B981',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACBFFF',
+        'light-on-secondary-container': '#394C84',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen relative flex items-center justify-center bg-light-surface-dim p-gutter-lg md:p-section">
+
+    <!-- Dimmed Backdrop Overlay -->
+    <div class="fixed inset-0 bg-light-scrim/40" aria-hidden="true"></div>
+
+    <!-- Centered Team Members Modal -->
+    <section role="dialog" aria-modal="true" aria-labelledby="team-modal-title" class="relative z-10 w-full max-w-2xl bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-xl p-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">group</span>
+          <h1 id="team-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Team Members</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="focus-invite-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-md">Invite</span>
+          </button>
+          <a href="../dashboard/Dashboard.html" aria-label="Close Team Members modal" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Member List -->
+      <div class="flex flex-col gap-gutter-md" aria-label="Workspace members">
+        <!-- Member 1: Admin -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5TjJBYanKwe6QSMmRZ0P72l0Rx0aP5RJa-qjbY3hF-oIR-6QhkEoHqRlo8JfC_wf0Qm6GbhH9DjvU2940IIq8AFHigcEA3QzuUfYSrK4ldzomyxUnFlHtwEDbINzquXbSqNRfP4v4ad59z0nJ1WZDmd4_E7fEiJVbf9xc4QTfQpTAVIFepnP9GiRtLcDzuSbJcFqm4ZCbELOXtWP_8uPa88A_o0MXJKOfG_m4ooLS8k3aPBE" alt="Jordan Alvarez" class="w-10 h-10 rounded-full object-cover shrink-0" data-stitch-original-src="f20d6299cb104e9f===../../images/avatar_jordan.jpg">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Jordan Alvarez</span>
+              <span class="font-body text-body-md text-light-on-surface-variant truncate" data-design-text-token="body-md">jordan@northstarstudio.co</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Admin</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">You</span>
+          </div>
+        </div>
+
+        <!-- Member 2: Member -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlZKadxRftd2H8uH5TvjCjzoekecxsH1DUaUrVeF22aESXnAxk8s66-PBQM7n6jXOK6TONpQe2xauzyod9HLCRsRjMCDGvPe3rH1_N47SgGxRGrmJo4kth2TDH27NJH-rkWNf9Xhf00mIhCsOrcF3lipDQLhdTRhPeJNLLTbMDjTLQuNgwHstLyjdX9RqSfDZvBA7ez9MRqjPHFUizceFREnbVLDVkn0M6Gskgu0N89hUXVg" alt="Priya Nair" class="w-10 h-10 rounded-full object-cover shrink-0" data-stitch-original-src="3e8f42ea87ee0662===../../images/avatar_priya.jpg">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Priya Nair</span>
+              <span class="font-body text-body-md text-light-on-surface-variant truncate" data-design-text-token="body-md">priya@northstarstudio.co</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Member</span>
+            <button type="button" class="px-gutter-sm py-gutter-xs rounded text-light-error hover:bg-light-error-container font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+              Remove
+            </button>
+          </div>
+        </div>
+
+        <!-- Member 3: Member -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgbFt8ndXrbujM8CeDghmfmcPL9Sv7aQPRDbH28i2anASAMI3sec0VP_dZx9rknyHrYbRXz8RyNLwnLhERx3zmJRpevLw-nfYW0Z8eCJ1IGgEjm8WHvMHP_huIsTxnuaZntr5tTkZlzr_M5x6_byNb9JiWMySbJObV9LE5mNPqOObl-pZK5FS2vgyvgomAIOOFQFBJaDshHcx2tGnVKAIuzGlutc69pMoUnc5JkQt2qfGLmUV3" alt="Marcus Chen" class="w-10 h-10 rounded-full object-cover shrink-0" data-stitch-original-src="dd09b441b19e2ff0===../../images/avatar_marcus.jpg">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Marcus Chen</span>
+              <span class="font-body text-body-md text-light-on-surface-variant truncate" data-design-text-token="body-md">marcus@northstarstudio.co</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Member</span>
+            <button type="button" class="px-gutter-sm py-gutter-xs rounded text-light-error hover:bg-light-error-container font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Invite Form -->
+      <form id="invite-form" class="pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Invite a teammate</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-end">
+          <label class="sm:col-span-6 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email</span>
+            <input id="invite-email" type="email" required value="alex@northstarstudio.co" placeholder="teammate@company.com" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+          </label>
+
+          <label class="sm:col-span-3 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Role</span>
+            <select class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+              <option value="Member">Member</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </label>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="sm:col-span-3 inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Send Invite</span>
+          </button>
+        </div>
+
+        <!-- Invite Sent Feedback -->
+        <div id="invite-status" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded bg-priority-low/10 border border-priority-low/30 text-light-on-surface">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-priority-low" aria-hidden="true">check_circle</span>
+            <span id="invite-message" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Invite sent to alex@northstarstudio.co</span>
+          </div>
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Invite expires in 7 days</span>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const inviteForm = document.getElementById('invite-form');
+    const inviteEmail = document.getElementById('invite-email');
+    const inviteMessage = document.getElementById('invite-message');
+    document.getElementById('focus-invite-btn').addEventListener('click', () => inviteEmail.focus());
+    inviteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (inviteEmail.value.trim()) {
+        inviteMessage.textContent = 'Invite sent to ' + inviteEmail.value.trim();
+      }
+    });
+  </script>
+
+
+</body></html>
