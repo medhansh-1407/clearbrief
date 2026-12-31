@@ -27,19 +27,9 @@ describe('Phase 2 Verification Tests', () => {
   });
 
   describe('Per-User History Priority', () => {
-    const testUserId1 = 'test-user-phase2-1';
-    const testUserId2 = 'test-user-phase2-2';
-    const testTerm = 'funky-unique';
-
-    before((done) => {
-      // Clean up any existing entries for these test users
-      db.run('DELETE FROM user_keywords WHERE user_id IN (?, ?)', [testUserId1, testUserId2], done);
-    });
-
-    after((done) => {
-      // Clean up after tests
-      db.run('DELETE FROM user_keywords WHERE user_id IN (?, ?)', [testUserId1, testUserId2], done);
-    });
+    const testUserId1 = 'test-user-phase2-unique-' + Date.now();
+    const testUserId2 = 'test-user-phase2-unique2-' + Date.now();
+    const testTerm = 'funky-unique-' + Date.now();
 
     it('should prioritize user history over generic presets', (done) => {
       const meaning = 'colorful design unique test';
@@ -72,8 +62,8 @@ describe('Phase 2 Verification Tests', () => {
 
   describe('Multi-Round Memory', () => {
     it('should track rounds correctly', (done) => {
-      const requestId = 'unique-request-test-123';
-      const userId = 'unique-user-test-123';
+      const requestId = 'unique-request-test-' + Date.now();
+      const userId = 'unique-user-test-' + Date.now();
 
       db.run('INSERT INTO discussions (request_id, user_id, round, user_selections, ai_interpretation) VALUES (?, ?, ?, ?, ?)',
         [requestId, userId, 1, JSON.stringify({asap: '3 days'}), 'Initial selection'], (err) => {
