@@ -57,7 +57,7 @@
 
 # Task #2: Implement Phase 3 Core Features
 
-**Status:** in_progress
+**Status:** completed ✅
 **Created:** Phase 3 Completion
 
 ## Phase 3 Requirements
@@ -79,3 +79,71 @@
 
 ## Next Steps
 - [x] Run full verification test suite
+
+---
+
+# Task #3: Frontend UI Design - Page Specifications
+
+**Status:** completed ✅
+**Created:** Stitch prompt generation
+
+## All Pages Specified:
+
+1. **Landing/Welcome Page** (`/`)
+   - Logo + tagline + hero image
+   - Primary CTA "Get Started Free"
+   - Dark mode toggle
+
+2. **Login Page** (`/login`)
+   - Email + password form
+   - Google sign-in option
+   - "Forgot password" link
+
+3. **Signup Page** (`/signup`)
+   - Name, email, password, company
+   - Password strength meter
+   - Terms agreement checkbox
+
+4. **Dashboard/Home Page** (`/dashboard`)
+   - Collapsible sidebar with history
+   - Client Mirror View (side-by-side)
+   - Forced-choice quiz with priority colors
+   - Email draft generator with history
+   - Agreement lock + TXT receipt
+
+5. **Team Members Modal**
+   - Member list with roles
+   - Invite form
+   - Role management
+
+6. **Settings Page** (`/settings`)
+   - Account settings
+   - Team settings
+   - Preferences
+   - Data export
+
+7. **Project View Page** (`/projects/:projectId`)
+   - Project-specific context
+   - Team member avatars
+   - Full discussion history
+
+## Design Specifications Included:
+- Color palette (ASAP ONLY gets colors: green/orange/red)
+- Typography (Inter font)
+- Spacing system (8px base)
+- Component library (buttons, cards, modals)
+- Responsive breakpoints
+- **File:** `/frontend/PAGES_PROMPT.md`
+
+## Progress
+- [x] Landing page design
+- [x] Login/Signup flow
+- [x] Dashboard page with all sections
+- [x] Team management modal
+- [x] Settings page
+- [x] Project view page
+- [x] Design specifications (colors, typography, spacing)
+
+## Test Results
+- 17/17 tests passing ✅
+- Integration verified ✅
