@@ -2,6 +2,56 @@ const db = require('../models/database');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const { generateCompositeKey } = require('../utils/compositeKey');
+
+// Ensure data directory exists for database
+const dataDir = path.join(__dirname, '..', '..', 'data');
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
+}
+
+async function createRequest(req, res) {
+  try {
+    const { requestText, senderInfo } = req.body;
+    const userId = req.user?.id || 'anonymous';
+
+    if (!requestText) {
+      return res.status(400).json({ error: 'Request text is required' });
+    }
+
+    // Generate composite key for deduplication
+    const timestamp = Date.now();
+    const compositeKey = generateCompositeKey(requestText, senderInfo || 'unknown', timestamp);
+
+    // Check if request with same composite key already exists
+    const existingRequest = await new Promise((resolve, reject) => {
+      db.get('SELECT * FROM requests WHERE composite_key = ?', [compositeKey], (err, row) => {
+        if (err) reject(err);
+        else resolve(row);
+      });
+    });
+
+    if (existingRequest) {
+      return res.json({ request: existingRequest, isDuplicate: true, message: 'Same request from same sender in same minute already exists' });
+    }
+
+    // Create new request
+    const newRequest = await new Promise((resolve, reject) => {
+      db.run(
+        `INSERT INTO requests (user_id, composite_key, request_text, sender_info, source_type) VALUES (?, ?, ?, ?, ?)`,
+        [userId, compositeKey, requestText, senderInfo || 'unknown', 'manual'],
+        function(err) {
+          if (err) reject(err);
+          else resolve({ id: this?.lastID, userId, compositeKey, requestText, senderInfo: senderInfo || 'unknown', sourceType: 'manual' });
+        }
+      );
+    });
+
+    res.json({ request: newRequest, isDuplicate: false });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+}
 
 async function generateAgreement(req, res) {
   try {
@@ -49,9 +99,12 @@ async function generateAgreement(req, res) {
 
     discrepancies = evolution;
 
-    // Generate hash over final selections
+    // Get request text for hash generation (already have full request from earlier)
+    const requestTextForHash = request?.request_text || '';
+
     const hashContent = JSON.stringify({
       requestId,
+      requestText: requestTextForHash,
       selections: finalSelections,
       timestamp: new Date().toISOString()
     });
@@ -206,4 +259,4 @@ function generateTxtReceipt(request, discussions, selections, hash, summary, isU
   return txtLines.join('\n');
 }
 
-module.exports = { generateAgreement, getAgreementDiff, getTxtReceipt };
+module.exports = { generateAgreement, getAgreementDiff, getTxtReceipt, createRequest };

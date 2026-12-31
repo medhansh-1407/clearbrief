@@ -41,7 +41,7 @@ class ClearBriefApp {
         if (value === 'other') {
             this.openModal();
         } else {
-            this.saveSelection('asap', value);
+            this.saveSelection('asap', value, btn);
         }
     }
 
@@ -54,7 +54,7 @@ class ClearBriefApp {
         document.getElementById('otherInput').value = '';
     }
 
-    handleFileUpload(e) {
+    async handleFileUpload(e) {
         const file = e.target.files[0];
         if (!file) return;
 
@@ -67,21 +67,43 @@ class ClearBriefApp {
             return;
         }
 
-        // In real implementation, would upload to server
-        alert(`File "${file.name}" selected. Would upload to server.`);
+        // Upload to server via fetch
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('userId', this.currentUserId || 'anonymous');
+        formData.append('term', this.currentTerm || '');
+        formData.append('requestId', this.currentRequestId || '');
+        formData.append('round', this.currentRound || '1');
+
+        try {
+            const response = await fetch('/api/upload', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+
+            if (result.error) {
+                alert(`Upload error: ${result.error}`);
+            } else {
+                alert(`File "${result.filename}" uploaded successfully. Path: ${result.filePath}`);
+                // Could refresh history or update state here
+            }
+        } catch (error) {
+            alert(`Upload failed: ${error.message}`);
+        }
     }
 
-    saveSelection(term, value) {
+    saveSelection(term, value, btnElement = null) {
         this.selections[term] = value;
 
-        if (btn.classList.contains('asap-priority-high')) {
-            document.getElementById('lockText').innerHTML = '✅ Locked & Downloaded';
-        } else if (btn.classList.contains('asap-priority-mid')) {
-            document.getElementById('lockText').innerHTML = '✅ Locked & Downloaded (with clock)';
-        } else if (btn.classList.contains('asap-priority-low')) {
-            document.getElementById('lockText').innerHTML = '✅ Locked & Downloaded (green)';
+        if (btnElement?.classList?.contains('asap-priority-high')) {
+            document.getElementById('lockText').innerHTML = '✅ Locked & Downloaded (red high)';
+        } else if (btnElement?.classList?.contains('asap-priority-mid')) {
+            document.getElementById('lockText').innerHTML = '✅ Locked & Downloaded (orange mid)';
+        } else if (btnElement?.classList?.contains('asap-priority-low')) {
+            document.getElementById('lockText').innerHTML = '✅ Locked & Downloaded (green low)';
         } else {
-            document.getElementById('lockText').innerHTML = '✅ Locked & Downloaded';
+            document.getElementById('lockText').innerHTML = '✅ Locked';
         }
 
         // Update email draft

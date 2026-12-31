@@ -13,11 +13,17 @@ function ensureUploadDir() {
 function saveUploadedFile(file, userId, term) {
   ensureUploadDir();
   const timestamp = Date.now();
-  const extension = path.extname(file.name);
-  const safeName = `${userId}-${term}-${timestamp}${extension}`;
+  const extension = path.extname(file.name).toLowerCase();
+  const safeUserId = path.basename(userId.toString());
+  const safeTerm = path.basename(term.toString());
+  const safeName = `${safeUserId}-${safeTerm}-${timestamp}${extension}`;
   const destPath = path.join(UPLOAD_DIR, safeName);
 
-  fs.writeFileSync(destPath, file.buffer || file.truncated ? file.buffer : file);
+  try {
+    fs.writeFileSync(destPath, file.buffer || (file.truncated ? file.buffer : file));
+  } catch (err) {
+    throw new Error(`Failed to save file: ${err.message}`);
+  }
   return destPath;
 }
 

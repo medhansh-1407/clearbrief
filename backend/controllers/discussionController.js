@@ -58,6 +58,15 @@ async function createDiscussion(req, res) {
             (err) => err ? reject(err) : resolve()
           );
         });
+      } else if (meaning === 'Other - specify') {
+        // User typed custom text in "Other - specify" without file upload
+        await new Promise((resolve, reject) => {
+          db.run(
+            `INSERT OR REPLACE INTO user_keywords (user_id, term, meaning, source) VALUES (?, ?, ?, 'quiz')`,
+            [userId, term, meaning],
+            (err) => err ? reject(err) : resolve()
+          );
+        });
       } else if (meaning !== 'Other - specify') {
         await new Promise((resolve, reject) => {
           db.run(

@@ -63,9 +63,26 @@ async function joinTeam(req, res) {
     const { email, projectId, role = 'member' } = req.body;
     const userId = req.user?.id || 'anonymous';
 
+    // First verify the invitation exists and the slot is available
+    const existingMember = await new Promise((resolve, reject) => {
+      db.get(
+        `SELECT * FROM team_members WHERE project_composite_key = ? AND invited_by = ? AND user_id IS NULL`,
+        [projectId, email],
+        (err, row) => {
+          if (err) reject(err);
+          else resolve(row);
+        }
+      );
+    });
+
+    if (!existingMember) {
+      return res.status(404).json({ error: 'No invitation found for this user and project' });
+    }
+
+    // Update the member with the user's ID and mark as joined
     const member = await new Promise((resolve, reject) => {
       db.run(
-        `UPDATE team_members SET user_id = ?, joined_at = CURRENT_TIMESTAMP WHERE project_composite_key = ? AND invited_by = ?`,
+        `UPDATE team_members SET user_id = ?, joined_at = CURRENT_TIMESTAMP WHERE project_composite_key = ? AND invited_by = ? AND user_id IS NULL`,
         [userId, projectId, email],
         function(err) {
           if (err) reject(err);

@@ -2,10 +2,15 @@ const express = require('express');
 const fileUpload = require('express-fileupload');
 const { generateQuiz } = require('../controllers/quizController');
 const { createDiscussion, getDiscussionHistory } = require('../controllers/discussionController');
-const { generateAgreement, getAgreementDiff, getTxtReceipt } = require('../controllers/agreementController');
+const { generateAgreement, getAgreementDiff, getTxtReceipt, createRequest } = require('../controllers/agreementController');
 const { createAccount, inviteTeamMember, joinTeam } = require('../controllers/authController');
+const db = require('../models/database');
 
 const router = express.Router();
+
+// Body parsers
+router.use(express.json({ limit: '10mb' }));
+router.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // File upload middleware
 router.use(fileUpload({
@@ -13,7 +18,26 @@ router.use(fileUpload({
   abortOnLimit: true
 }));
 
-// Routes
+// Request routes
+router.post('/requests', createRequest);
+router.get('/requests', (req, res) => {
+  // List all requests - simple implementation
+  db.all('SELECT * FROM requests', [], (err, rows) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ requests: rows });
+  });
+});
+router.get('/requests/:id', (req, res) => {
+  const requestId = req.params.id;
+  // Get request details
+  db.get('SELECT * FROM requests WHERE id = ?', [requestId], (err, row) => {
+    if (err) return res.status(500).json({ error: err.message });
+    if (!row) return res.status(404).json({ error: 'Request not found' });
+    res.json({ request: row });
+  });
+});
+
+// Quiz routes
 router.get('/requests/:id/quiz', generateQuiz);
 router.post('/discussions', createDiscussion);
 router.get('/discussions/:requestId', getDiscussionHistory);
