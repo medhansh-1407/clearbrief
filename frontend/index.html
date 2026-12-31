@@ -4,111 +4,77 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ClearBrief - Scope Creep Prevention</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */ globalThis.tailwind = globalThis.tailwind || {}; globalThis.tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'priority-high': '#EF4444', 'priority-medium': '#F59E0B', 'priority-low': '#10B981', 'light-primary': '#004AC6', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#2563EB', 'light-secondary': '#495C95', 'light-secondary-container': '#ACBFFF', 'light-surface': '#FAF8FF', 'light-on-surface': '#191B23', 'light-surface-container': '#EDEDF9' } }, fontFamily: { display: ['"Inter"', 'sans-serif'], body: ['"Inter"', 'sans-serif'] }, fontSize: { 'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }], 'body-md': ['14px', { lineHeight: '21px' }], 'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }] }, spacing: { 'gutter-md': '8px', 'gutter-lg': '12px', 'gutter-xl': '24px' } } }; if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1; } [hidden] { display: none !important; }</style>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <div class="app-container">
-        <!-- Collapsible Left Sidebar -->
-        <div class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <h2>History</h2>
-                <button class="collapse-btn" onclick="toggleSidebar()">&#8634;</button>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        <!-- Sidebar -->
+        <aside class="w-full lg:w-72 shrink-0 bg-light-surface-container border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-xl flex flex-col">
+            <div class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+                <h1 class="font-display text-title-lg text-light-on-surface">ClearBrief</h1>
+                <button onclick="toggleSidebar()" class="text-light-on-surface-variant">↺</button>
             </div>
-            <div class="history-list" id="historyList">
-                <div class="empty-state">No conversations yet</div>
+            <div id="history-list" class="flex-1 overflow-y-auto">
+                <div id="no-history" class="text-center py-gutter-xl text-light-on-surface-variant">No conversations yet</div>
             </div>
-        </div>
+            <div class="pt-gutter-xl border-t border-light-outline-variant">
+                <span class="font-label text-label-md text-light-on-surface-variant">History</span>
+            </div>
+        </aside>
 
-        <div class="main-content">
-            <!-- Main Chat Area -->
-            <div class="chat-area" id="chatArea">
-                <div class="messages" id="messages">
-                    <div class="message user">
-                        <div class="message-content" id="originalRequest">
-                            <strong>You wrote:</strong> Build a modern website ASAP with fast loading
-                        </div>
-                    </div>
+        <!-- Main Content -->
+        <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+            <div id="messages" class="flex-1 max-w-3xl">
+                <div id="original-request" class="mb-gutter-lg">
+                    <h2 class="font-display text-title-lg text-light-on-surface mb-gutter-sm">What you wrote:</h2>
+                    <textarea id="request-input" class="w-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md" rows="3">Build a modern website ASAP with fast loading</textarea>
                 </div>
-            </div>
 
-            <!-- Client Mirror View -->
-            <div class="mirror-view">
-                <div class="mirror-pane">
-                    <h4>What the Client Will Hear</h4>
-                    <div class="client-view" id="clientView">
+                <div id="client-view" class="mb-gutter-lg">
+                    <h2 class="font-display text-title-lg text-light-on-surface mb-gutter-sm">What the Client Will Hear:</h2>
+                    <div id="client-hear-content" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md font-body text-body-md">
                         <em>Clarification required first</em>
                     </div>
                 </div>
-            </div>
 
-            <!-- Forced-Choice Quiz -->
-            <div class="quiz-container" id="quizContainer">
-                <h4>When you say "ASAP", do you mean:</h4>
-                <div class="options" id="asapOptions">
-                    <button class="option-btn asap-priority-low" data-value="1 week">1 week</button>
-                    <button class="option-btn asap-priority-mid" data-value="3 days">3 days <span class="clock">⏰</span></button>
-                    <button class="option-btn asap-priority-high" data-value="1 day">1 day</button>
-                    <button class="option-btn other-option" data-value="other">Other - specify</button>
-                </div>
-                <div class="skip-warning" id="skipWarning" style="display:none;">
-                    <span class="warning-icon">⚠️</span>
-                    <span>This takes 30s but prevents $500 in rework later</span>
-                </div>
-            </div>
-
-            <!-- Other Specify Modal -->
-            <div class="modal" id="otherModal" style="display:none;">
-                <div class="modal-content">
-                    <h4>Define "ASAP"</h4>
-                    <textarea id="otherInput" placeholder="Type your definition..."></textarea>
-                    <div class="file-upload-area" id="fileUploadArea">
-                        <input type="file" id="fileInput" accept=".txt,.md,.png,.jpg,.jpeg,.pdf" style="display:none;">
-                        <label for="fileInput" class="upload-label">
-                            <span>📎</span> Upload file (.txt, .md, .png, .jpg, .pdf)
-                        </label>
-                    </div>
-                    <div class="modal-actions">
-                        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
-                        <button class="btn-save" onclick="saveSelection()">Save Selection</button>
+                <div id="quiz-container" class="mb-gutter-lg">
+                    <h2 class="font-display text-title-lg text-light-on-surface mb-gutter-md">When you say "ASAP", do you mean:</h2>
+                    <div id="quiz-buttons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+                        <button type="button" class="quiz-btn flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest border-2 border-priority-low text-priority-low font-label text-label-lg hover:bg-priority-low/10">
+                            <span>1 week</span>
+                        </button>
+                        <button type="button" class="quiz-btn flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest border-2 border-priority-medium text-priority-medium font-label text-label-lg hover:bg-priority-medium/10">
+                            <span class="material-symbols-outlined text-title-md">schedule</span>
+                            <span>3 days</span>
+                        </button>
+                        <button type="button" class="quiz-btn flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest border-2 border-priority-high text-priority-high font-label text-label-lg font-semibold hover:bg-priority-high/10">
+                            <span>1 day</span>
+                        </button>
+                        <button type="button" class="quiz-btn flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest border-2 border-light-primary text-light-primary font-label text-label-lg hover:bg-light-primary-container/10">
+                            <span>Other - specify</span>
+                        </button>
                     </div>
                 </div>
-            </div>
 
-            <!-- Email Draft -->
-            <div class="email-draft">
-                <h4>Email Draft</h4>
-                <div class="draft-container">
-                    <div class="conversation-sidebar" id="conversationSidebar">
-                        <div class="sidebar-section">
-                            <h5>Round 1</h5>
-                            <p>ASAP: 3 days (selected)</p>
-                        </div>
-                    </div>
-                    <div class="draft-content">
-                        <textarea id="emailDraft" rows="8">Subject: Project Brief Confirmation
+                <div id="email-draft" class="mb-gutter-lg">
+                    <h2 class="font-display text-title-lg text-light-on-surface mb-gutter-md">Email Draft</h2>
+                    <textarea id="email-content" class="w-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md" rows="6">Subject: Project Brief Confirmation
 
 Based on our conversation:
-- ASAP timeline: 3 days
-- Modern design approach
-- Fast loading performance
+- ASAP timeline: TBD
 
 Please confirm these interpretations are correct.</textarea>
-                    </div>
                 </div>
-            </div>
 
-            <!-- Agreement & TXT Receipt -->
-            <div class="agreement-section">
-                <button class="btn-lock" onclick="lockAgreement()">
-                    <span id="lockText">Lock Agreement & Download .txt</span>
+                <button id="lock-btn" class="px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+                    Lock Agreement &amp; Download .txt
                 </button>
-                <div class="txt-preview" id="txtPreview" style="display:none;">
-                    <h5>Receipt Preview:</h5>
-                    <pre id="receiptContent"></pre>
-                    <a id="downloadLink" class="btn-download" href="#" download>Download .txt Receipt</a>
-                </div>
             </div>
-        </div>
+        </main>
     </div>
 
     <script src="app.js"></script>
