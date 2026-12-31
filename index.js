@@ -23,13 +23,13 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve static files from zip directory (Stitch frontend)
-app.use('/src', express.static(path.join(__dirname, 'zip/src')));
-app.use('/src/assets', express.static(path.join(__dirname, 'zip/src/assets')));
+// Serve static files from frontend directory (ClearBrief app)
+app.use('/src', express.static(path.join(__dirname, 'frontend')));
+app.use('/styles', express.static(path.join(__dirname, 'frontend')));
 
 // Health check
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'zip', 'index.html'));
+  res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
 });
 
 // API routes - map to Express backend
@@ -61,19 +61,19 @@ app.get('/api/projects', (req, res) => {
 
 // Catch-all for SPA routing
 app.get('/login', (req, res) => {
-  res.sendFile(path.join(__dirname, 'zip', 'index.html'));
+  res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
 });
 
 app.get('/signup', (req, res) => {
-  res.sendFile(path.join(__dirname, 'zip', 'index.html'));
+  res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
 });
 
 app.get('/settings', (req, res) => {
-  res.sendFile(path.join(__dirname, 'zip', 'index.html'));
+  res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
 });
 
 app.get('/project', (req, res) => {
-  res.sendFile(path.join(__dirname, 'zip', 'index.html'));
+  res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
 });
 
 app.listen(PORT, () => {
