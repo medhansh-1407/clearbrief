@@ -1,7 +1,7 @@
 // ClearBrief Frontend Application
 // Vanilla JS implementation with Stitch design
 
-const API_BASE = 'http://localhost:3002/api';
+const API_BASE = '/api';
 
 // Global state
 let state = {
