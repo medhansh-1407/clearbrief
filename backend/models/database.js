@@ -54,7 +54,7 @@ async function getDb() {
   // Local SQLite fallback - only load when needed
   await loadSqlite();
 
-  const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
+  const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true' || process.env.FLY === 'true';
   const dbDir = isProduction ? '/app/data' : path.join(__dirname, '../../data');
   const dbPath = path.join(dbDir, 'clearbrief.db');
 
