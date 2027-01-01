@@ -12,7 +12,7 @@ async function loadSqlite() {
   }
 }
 
-const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true' || process.env.FLY === 'true';
+const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true' || process.env.FLY === 'true' || process.env.ORACLE_CLOUD === 'true';
 
 const SQLITE_SCHEMA = `
 -- Users table
