@@ -1,0 +1,36 @@
+# Northflank deployment configuration
+# Deploy: Connect GitHub repo at https://app.northflank.com → New Service → Combined Service
+
+# For SQLite with persistent volume:
+services:
+  - name: clearbrief
+    type: combined
+    dockerfilePath: Dockerfile
+    build:
+      builder: dockerfile
+    ports:
+      - port: 3002
+        protocol: http
+        public: true
+    env:
+      - key: PORT
+        value: "3002"
+      - key: NODE_ENV
+        value: "production"
+      - key: NORTHFLANK
+        value: "true"
+    volumes:
+      - name: data
+        mountPath: /app/data
+    resources:
+      cpu: 0.5
+      memory: 512Mi
+
+# For PostgreSQL (alternative):
+# databases:
+#   - name: clearbrief-db
+#     type: postgresql
+#     version: "16"
+#     resources:
+#       cpu: 0.25
+#       memory: 512Mi
