@@ -1,7 +1,16 @@
-const sqlite3 = require('sqlite3');
-const { open } = require('sqlite');
 const { Pool } = require('pg');
 const path = require('path');
+
+let sqlite3 = null;
+let open = null;
+
+async function loadSqlite() {
+  if (!sqlite3) {
+    sqlite3 = require('sqlite3');
+    const sqlite = require('sqlite');
+    open = sqlite.open;
+  }
+}
 
 const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
 
@@ -259,7 +268,9 @@ async function initDb() {
     return pool;
   }
 
-  // SQLite fallback
+  // SQLite fallback - only load when needed
+  await loadSqlite();
+
   const dbDir = isProduction ? '/app/data' : path.join(__dirname, '../../data');
   const dbPath = path.join(dbDir, 'clearbrief.db');
 

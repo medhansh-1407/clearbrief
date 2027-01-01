@@ -1,9 +1,9 @@
 const { Pool } = require('pg');
-const sqlite3 = require('sqlite3');
-const { open } = require('sqlite');
 const path = require('path');
 
 let pgPool = null;
+let sqlite3 = null;
+let open = null;
 
 function getPgPool() {
   if (!pgPool && process.env.DATABASE_URL) {
@@ -13,6 +13,14 @@ function getPgPool() {
     });
   }
   return pgPool;
+}
+
+async function loadSqlite() {
+  if (!sqlite3) {
+    sqlite3 = require('sqlite3');
+    const sqlite = require('sqlite');
+    open = sqlite.open;
+  }
 }
 
 async function getDb() {
@@ -43,7 +51,9 @@ async function getDb() {
     };
   }
 
-  // Local SQLite fallback
+  // Local SQLite fallback - only load when needed
+  await loadSqlite();
+
   const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
   const dbDir = isProduction ? '/app/data' : path.join(__dirname, '../../data');
   const dbPath = path.join(dbDir, 'clearbrief.db');
