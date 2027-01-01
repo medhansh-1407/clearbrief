@@ -2,7 +2,10 @@ const sqlite3 = require('sqlite3');
 const { open } = require('sqlite');
 const path = require('path');
 
-const dbPath = path.join(__dirname, '../../data/clearbrief.db');
+// Use mounted volume on Render (/app/data) or local data folder
+const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
+const dbDir = isProduction ? '/app/data' : path.join(__dirname, '../../data');
+const dbPath = path.join(dbDir, 'clearbrief.db');
 
 async function getDb() {
   return await open({

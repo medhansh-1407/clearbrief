@@ -8,6 +8,10 @@ services:
     envVars:
       - key: PORT
         value: "3002"
+      - key: NODE_ENV
+        value: "production"
+      - key: RENDER
+        value: "true"
     disk:
       name: clearbrief-data
       mountPath: /app/data
