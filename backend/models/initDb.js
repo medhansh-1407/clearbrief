@@ -12,7 +12,7 @@ async function loadSqlite() {
   }
 }
 
-const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true' || process.env.FLY === 'true' || process.env.ORACLE_CLOUD === 'true' || process.env.RAILWAY === 'true' || process.env.NORTHFLANK === 'true';
+const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true' || process.env.FLY === 'true' || process.env.ORACLE_CLOUD === 'true' || process.env.RAILWAY === 'true' || process.env.NORTHFLANK === 'true' || process.env.REPLIT === 'true';
 
 const SQLITE_SCHEMA = `
 -- Users table
