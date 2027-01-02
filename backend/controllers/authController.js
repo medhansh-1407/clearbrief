@@ -19,7 +19,7 @@ async function createAccount(req, res) {
     try {
       const result = await db.run(
         `INSERT INTO accounts (id, mail, name, password_hash, created_at)
-         VALUES (?, ?, ?, ?, ?)`,
+         VALUES ($1::text, $2, $3, $4, $5::timestamp)`,
         [userId, email, name || '', passwordHash, now]
       );
 
