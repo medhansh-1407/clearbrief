@@ -3,6 +3,49 @@ const { generateCompositeKey } = require('../utils/compositeKey');
 const { findDetectedTerms, getTermOptions, generateQuestion } = require('../utils/parser');
 const crypto = require('crypto');
 
+async function getAllRequests(req, res) {
+  try {
+    const db = await getDb();
+    const userId = req.query.userId || req.headers['x-user-id'];
+
+    let rows;
+    if (userId) {
+      rows = await db.all(
+        `SELECT * FROM requests WHERE user_id = $1 ORDER BY created_at DESC`,
+        [userId]
+      );
+    } else {
+      rows = await db.all(
+        `SELECT * FROM requests ORDER BY created_at DESC`
+      );
+    }
+
+    const requests = rows.map(row => ({
+      id: row.id,
+      composite_key: row.composite_key,
+      title: row.text.substring(0, 50) + '...',
+      originalRequest: row.text,
+      initialTimeline: row.initial_timeline || 'ASAP (unspecified)',
+      agreedTimeline: row.agreed_timeline || 'Pending clarification',
+      status: row.status || 'new',
+      dateLabel: row.created_at,
+      clientHearSummary: row.client_hear_summary || 'Awaiting clarification...',
+      emailDraft: row.email_draft || '',
+      sha256Hash: row.sha256_hash,
+      locked: row.locked,
+      lockedAtLabel: row.locked_at,
+      resolvedTerms: row.resolved_terms ? JSON.parse(row.resolved_terms) : {},
+      attachmentNames: row.attachment_names ? JSON.parse(row.attachment_names) : [],
+      rounds: []
+    }));
+
+    res.json(requests);
+  } catch (err) {
+    console.error('Get all requests error:', err);
+    res.status(500).json({ error: 'Failed to fetch requests' });
+  }
+}
+
 async function createRequest(req, res) {
   try {
     const { text, sender, source } = req.body;
@@ -157,5 +200,6 @@ module.exports = {
   createRequest,
   getRequestById,
   getQuiz,
-  updateRequest
+  updateRequest,
+  getAllRequests
 };

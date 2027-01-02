@@ -99,6 +99,7 @@ const hashController = require('../controllers/hashController');
 const quizController = require('../controllers/quizController');
 
 // Request endpoints
+router.get('/requests', requestController.getAllRequests);
 router.post('/requests', requestController.createRequest);
 router.get('/requests/:id', requestController.getRequestById);
 router.get('/requests/:id/quiz', requestController.getQuiz);

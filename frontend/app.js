@@ -394,6 +394,17 @@ function navigateToUrl(route, pushState = true) {
   }
 }
 
+async function loadProjects() {
+  try {
+    const endpoint = state.userId ? `/requests?userId=${state.userId}` : '/requests';
+    const projects = await apiRequest(endpoint);
+    state.projects = projects;
+  } catch (e) {
+    console.error('Failed to load projects:', e);
+    state.projects = [];
+  }
+}
+
 function navigate(route) {
   state.currentRoute = route;
   navigateToUrl(route, true);
@@ -414,7 +425,10 @@ function navigate(route) {
       if (state.activeProject) {
         app.appendChild(renderDashboard());
       } else {
-        app.appendChild(renderProjectList());
+        loadProjects().then(() => {
+          app.innerHTML = '';
+          app.appendChild(renderProjectList());
+        });
       }
       break;
     case 'project':
@@ -446,7 +460,10 @@ window.addEventListener('popstate', (event) => {
       if (state.activeProject) {
         app.appendChild(renderDashboard());
       } else {
-        app.appendChild(renderProjectList());
+        loadProjects().then(() => {
+          app.innerHTML = '';
+          app.appendChild(renderProjectList());
+        });
       }
       break;
     case 'project':
@@ -727,6 +744,16 @@ async function createNewBrief(event) {
     state.currentDiscussionRound = 1;
 
     closeNewBriefModal();
+    // Add to projects list
+    state.projects.unshift({
+      id: response.id,
+      title: title,
+      originalRequest: requestText,
+      initialTimeline: initialTimeline,
+      agreedTimeline: 'Pending clarification',
+      status: 'New',
+      dateLabel: new Date().toISOString()
+    });
     navigate('dashboard');
     showToast(`Created "${title}"`);
   } catch (e) {
@@ -1105,6 +1132,7 @@ function renderLogin() {
       });
       state.userId = response.id;
       showToast('Signed in successfully!');
+      await loadProjects();
       navigate('dashboard');
     } catch (e) {
       showToast('Error signing in: ' + e.message);
@@ -1165,11 +1193,13 @@ function renderSignup() {
     const password = form.querySelector('input[type="password"]').value;
     const company = form.querySelectorAll('input[type="text"]')[1]?.value || '';
     try {
-      await apiRequest('/accounts', {
+      const response = await apiRequest('/accounts', {
         method: 'POST',
         body: JSON.stringify({ name, email, company, password })
       });
+      state.userId = response.id;
       showToast('Account created successfully!');
+      await loadProjects();
       // Open new brief modal after signup so user can start immediately
       setTimeout(() => openNewBriefModal(), 300);
     } catch (e) {
@@ -1198,6 +1228,10 @@ function renderProjectList() {
           <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">ClearBrief</span>
         </div>
         <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="openNewBriefModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>New Brief</span>
+          </button>
           <button type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">${state.theme === 'dark' ? 'light_mode' : 'dark_mode'}</span>
           </button>
