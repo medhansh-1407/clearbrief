@@ -25,17 +25,19 @@ async function createRequest(req, res) {
 
     const db = await getDb();
     const now = new Date().toISOString();
+    const userId = (sender && sender !== 'anonymous') ? sender : null;
 
     let requestId;
     try {
       const result = await db.run(
         `INSERT INTO requests (id, composite_key, t_id, user_id, text, source_type, status, created_at)
          VALUES ($1::text, $2::text, $3::text, $4, $5, $6, 'new', $7::timestamp)`,
-        [compositeKey, compositeKey, compositeKey, sender || 'anonymous', text, source || 'web', now]
+        [compositeKey, compositeKey, compositeKey, userId, text, source || 'web', now]
       );
       requestId = compositeKey;
     } catch (err) {
-      if (err.code === 'SQLITE_CONSTRAINT' || err.errno === 19 || err.message?.includes('UNIQUE constraint failed')) {
+      // Check for UNIQUE constraint on composite_key (PostgreSQL: 23505, SQLite: SQLITE_CONSTRAINT/errno 19)
+      if (err.code === '23505' || err.code === 'SQLITE_CONSTRAINT' || err.errno === 19 || (err.message && (err.message.includes('UNIQUE constraint failed') || err.message.includes('duplicate key value violates unique constraint')))) {
         // Request with same composite key already exists - fetch and return it
         const existing = await db.get('SELECT * FROM requests WHERE composite_key = $1', [compositeKey]);
         if (existing) {
