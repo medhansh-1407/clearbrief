@@ -12,7 +12,7 @@ async function createDiscussion(req, res) {
 
     const result = await db.run(
       `INSERT INTO discussions (id, request_id, round, user_selections, ai_interpretation, created_at)
-       VALUES (?, ?, ?, ?, ?, ?)`,
+       VALUES ($1, $2, $3, $4, $5, $6::timestamp)`,
       [`round-${Date.now()}`, requestId, round || 1, JSON.stringify(userSelections || {}), aiInterpretation || '', now]
     );
 
@@ -31,7 +31,7 @@ async function getDiscussions(req, res) {
   try {
     const db = await getDb();
     const rows = await db.all(
-      `SELECT * FROM discussions WHERE request_id = ? ORDER BY round ASC`,
+      `SELECT * FROM discussions WHERE request_id = $1 ORDER BY round ASC`,
       [req.params.requestId]
     );
 

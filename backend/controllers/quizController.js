@@ -17,7 +17,7 @@ async function generateQuiz(req, res) {
     if (sender) {
       const db = await getDb();
       const rows = await db.all(
-        `SELECT term, meaning FROM user_keywords WHERE user_id = ?`,
+        `SELECT term, meaning FROM user_keywords WHERE user_id = $1`,
         [sender]
       );
       userKeywordMap = Object.fromEntries(rows.map(r => [r.term.toLowerCase(), r.meaning]));
