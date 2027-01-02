@@ -31,8 +31,8 @@ async function createAccount(req, res) {
         preferences: { theme: 'light' }
       });
     } catch (insertErr) {
-      // Check for SQLite UNIQUE constraint error (code: SQLITE_CONSTRAINT, errno: 19)
-      if (insertErr.code === 'SQLITE_CONSTRAINT' || insertErr.errno === 19 || (insertErr.message && insertErr.message.includes('UNIQUE constraint failed'))) {
+      // Check for UNIQUE constraint error (PostgreSQL: 23505, SQLite: SQLITE_CONSTRAINT/errno 19)
+      if (insertErr.code === '23505' || insertErr.code === 'SQLITE_CONSTRAINT' || insertErr.errno === 19 || (insertErr.message && (insertErr.message.includes('UNIQUE constraint failed') || insertErr.message.includes('duplicate key value violates unique constraint')))) {
         return res.status(409).json({ error: 'Account with this email already exists' });
       }
       throw insertErr;
@@ -51,7 +51,7 @@ async function login(req, res) {
     }
 
     const db = await getDb();
-    const account = await db.get('SELECT * FROM accounts WHERE mail = ?', [email]);
+    const account = await db.get('SELECT * FROM accounts WHERE mail = $1', [email]);
 
     if (!account) {
       return res.status(401).json({ error: 'Invalid email or password' });
@@ -79,7 +79,7 @@ async function getUserKeywords(req, res) {
   try {
     const db = await getDb();
     const rows = await db.all(
-      `SELECT term, meaning, source, created_at FROM user_keywords WHERE user_id = ? ORDER BY created_at ASC`,
+      `SELECT term, meaning, source, created_at FROM user_keywords WHERE user_id = $1 ORDER BY created_at ASC`,
       [req.params.userId]
     );
 
@@ -109,7 +109,7 @@ async function addKeyword(req, res) {
     // Use ON CONFLICT to preserve original created_at
     const result = await db.run(
       `INSERT INTO user_keywords (id, user_id, term, meaning, source, created_at)
-       VALUES (?, ?, ?, ?, ?, ?)
+       VALUES ($1, $2, $3, $4, $5, $6::timestamp)
        ON CONFLICT(user_id, term) DO UPDATE SET
          meaning = excluded.meaning,
          source = excluded.source,
