@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS requests (
   file_upload_path TEXT,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME,
-  FOREIGN KEY (user_id) REFERENCES users(id)
+  FOREIGN KEY (user_id) REFERENCES accounts(id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_requests_user ON requests(user_id);
@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS discussions (
   ai_interpretation TEXT,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (request_id) REFERENCES requests(id),
-  FOREIGN KEY (user_id) REFERENCES users(id)
+  FOREIGN KEY (user_id) REFERENCES accounts(id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_discussions_request ON discussions(request_id);
@@ -98,7 +98,7 @@ CREATE TABLE IF NOT EXISTS team_members (
   user_id TEXT NOT NULL,
   role TEXT DEFAULT 'member',
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES users(id)
+  FOREIGN KEY (user_id) REFERENCES accounts(id)
 );
 
 -- User keywords (per-user term history)
@@ -111,7 +111,7 @@ CREATE TABLE IF NOT EXISTS user_keywords (
   file_upload_path TEXT,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   UNIQUE(user_id, term),
-  FOREIGN KEY (user_id) REFERENCES users(id)
+  FOREIGN KEY (user_id) REFERENCES accounts(id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_user_keywords_user ON user_keywords(user_id);
@@ -125,7 +125,7 @@ CREATE TABLE IF NOT EXISTS invites (
   status TEXT DEFAULT 'pending',
   expires_at DATETIME,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (invited_by) REFERENCES users(id)
+  FOREIGN KEY (invited_by) REFERENCES accounts(id)
 );
 `;
 
@@ -173,7 +173,7 @@ CREATE TABLE IF NOT EXISTS requests (
   file_upload_path TEXT,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES users(id)
+  FOREIGN KEY (user_id) REFERENCES accounts(id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_requests_user ON requests(user_id);
@@ -189,7 +189,7 @@ CREATE TABLE IF NOT EXISTS discussions (
   ai_interpretation TEXT,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (request_id) REFERENCES requests(id),
-  FOREIGN KEY (user_id) REFERENCES users(id)
+  FOREIGN KEY (user_id) REFERENCES accounts(id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_discussions_request ON discussions(request_id);
@@ -213,7 +213,7 @@ CREATE TABLE IF NOT EXISTS team_members (
   user_id TEXT NOT NULL,
   role TEXT DEFAULT 'member',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES users(id)
+  FOREIGN KEY (user_id) REFERENCES accounts(id)
 );
 
 -- User keywords (per-user term history)
@@ -226,7 +226,7 @@ CREATE TABLE IF NOT EXISTS user_keywords (
   file_upload_path TEXT,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   UNIQUE(user_id, term),
-  FOREIGN KEY (user_id) REFERENCES users(id)
+  FOREIGN KEY (user_id) REFERENCES accounts(id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_user_keywords_user ON user_keywords(user_id);
@@ -240,7 +240,7 @@ CREATE TABLE IF NOT EXISTS invites (
   status TEXT DEFAULT 'pending',
   expires_at TIMESTAMP,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (invited_by) REFERENCES users(id)
+  FOREIGN KEY (invited_by) REFERENCES accounts(id)
 );
 `;
 

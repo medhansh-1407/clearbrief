@@ -212,7 +212,7 @@ async function createProjectFromText(text, sender = 'anonymous') {
   const response = await apiRequest('/requests', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, sender })
+    body: JSON.stringify({ text, sender: state.userId || sender })
   });
 
   const detectedTerms = response.detected_terms || [];
@@ -703,7 +703,7 @@ async function createNewBrief(event) {
     const response = await apiRequest('/requests', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: requestText, sender: 'user' })
+      body: JSON.stringify({ text: requestText, sender: state.userId || 'anonymous' })
     });
 
     state.activeProject = {
