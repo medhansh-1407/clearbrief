@@ -1,9 +1,13 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const { initDb } = require('./backend/models/initDb');
 
 const app = express();
 const PORT = process.env.PORT || 3002;
+
+// Initialize database on startup
+initDb().then(() => console.log('Database initialized')).catch(err => console.error('DB init failed:', err));
 
 // CORS configuration - restrict to known origins in production
 const corsOptions = {
