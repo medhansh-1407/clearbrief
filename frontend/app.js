@@ -409,10 +409,8 @@ function navigate(route) {
   state.currentRoute = route;
   navigateToUrl(route, true);
 
-  // Reset editing state when leaving dashboard
-  if (route !== 'dashboard') {
-    state.editingOriginal = false;
-  }
+  // Always reset editing state when navigating (covers all transitions)
+  state.editingOriginal = false;
 
   const app = $('main');
   app.innerHTML = '';
@@ -451,10 +449,8 @@ window.addEventListener('popstate', (event) => {
   const route = event.state?.route || 'landing';
   state.currentRoute = route;
 
-  // Reset editing state when leaving dashboard
-  if (route !== 'dashboard') {
-    state.editingOriginal = false;
-  }
+  // Always reset editing state on popstate
+  state.editingOriginal = false;
 
   const app = $('main');
   app.innerHTML = '';
@@ -754,6 +750,7 @@ async function createNewBrief(event) {
     state.currentTermIndex = 0;
     state.selectedOptions = {};
     state.currentDiscussionRound = 1;
+    state.editingOriginal = false;
 
     closeNewBriefModal();
     // Add to projects list
