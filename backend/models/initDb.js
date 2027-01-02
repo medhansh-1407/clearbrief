@@ -264,6 +264,17 @@ async function initDb() {
       await pool.query("ALTER TABLE requests ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP;");
     } catch (e) {}
 
+    // Migration: make user_id nullable and drop/add foreign key
+    try {
+      await pool.query("ALTER TABLE requests ALTER COLUMN user_id DROP NOT NULL;");
+    } catch (e) {}
+    try {
+      await pool.query("ALTER TABLE requests DROP CONSTRAINT IF EXISTS requests_user_id_fkey;");
+    } catch (e) {}
+    try {
+      await pool.query("ALTER TABLE requests ADD CONSTRAINT requests_user_id_fkey FOREIGN KEY (user_id) REFERENCES accounts(id);");
+    } catch (e) {}
+
     console.log('PostgreSQL database initialized');
     return pool;
   }
@@ -289,6 +300,30 @@ async function initDb() {
   try {
     await db.exec('ALTER TABLE requests ADD COLUMN updated_at DATETIME;');
   } catch (e) {}
+
+  // Migration: drop and recreate foreign keys to reference accounts table
+  const migrations = [
+    'ALTER TABLE requests DROP CONSTRAINT IF EXISTS requests_user_id_fkey;',
+    'ALTER TABLE discussions DROP CONSTRAINT IF EXISTS discussions_user_id_fkey;',
+    'ALTER TABLE team_members DROP CONSTRAINT IF EXISTS team_members_user_id_fkey;',
+    'ALTER TABLE user_keywords DROP CONSTRAINT IF EXISTS user_keywords_user_id_fkey;',
+    'ALTER TABLE invites DROP CONSTRAINT IF EXISTS invites_invited_by_fkey;'
+  ];
+  for (const sql of migrations) {
+    try { await db.exec(sql); } catch (e) {}
+  }
+
+  // Re-add foreign keys
+  const addFks = [
+    'ALTER TABLE requests ADD CONSTRAINT requests_user_id_fkey FOREIGN KEY (user_id) REFERENCES accounts(id);',
+    'ALTER TABLE discussions ADD CONSTRAINT discussions_user_id_fkey FOREIGN KEY (user_id) REFERENCES accounts(id);',
+    'ALTER TABLE team_members ADD CONSTRAINT team_members_user_id_fkey FOREIGN KEY (user_id) REFERENCES accounts(id);',
+    'ALTER TABLE user_keywords ADD CONSTRAINT user_keywords_user_id_fkey FOREIGN KEY (user_id) REFERENCES accounts(id);',
+    'ALTER TABLE invites ADD CONSTRAINT invites_invited_by_fkey FOREIGN KEY (invited_by) REFERENCES accounts(id);'
+  ];
+  for (const sql of addFks) {
+    try { await db.exec(sql); } catch (e) {}
+  }
 
   console.log('SQLite database initialized');
   return db;
