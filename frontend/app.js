@@ -408,6 +408,12 @@ async function loadProjects() {
 function navigate(route) {
   state.currentRoute = route;
   navigateToUrl(route, true);
+
+  // Reset editing state when leaving dashboard
+  if (route !== 'dashboard') {
+    state.editingOriginal = false;
+  }
+
   const app = $('main');
   app.innerHTML = '';
 
@@ -444,6 +450,12 @@ function navigate(route) {
 window.addEventListener('popstate', (event) => {
   const route = event.state?.route || 'landing';
   state.currentRoute = route;
+
+  // Reset editing state when leaving dashboard
+  if (route !== 'dashboard') {
+    state.editingOriginal = false;
+  }
+
   const app = $('main');
   app.innerHTML = '';
   switch (route) {
