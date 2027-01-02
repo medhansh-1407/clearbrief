@@ -30,14 +30,14 @@ async function createRequest(req, res) {
     try {
       const result = await db.run(
         `INSERT INTO requests (id, composite_key, t_id, user_id, text, source_type, status, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, 'new', ?)`,
+         VALUES ($1::text, $2::text, $3::text, $4, $5, $6, 'new', $7::timestamp)`,
         [compositeKey, compositeKey, compositeKey, sender || 'anonymous', text, source || 'web', now]
       );
       requestId = compositeKey;
     } catch (err) {
       if (err.code === 'SQLITE_CONSTRAINT' || err.errno === 19 || err.message?.includes('UNIQUE constraint failed')) {
         // Request with same composite key already exists - fetch and return it
-        const existing = await db.get('SELECT * FROM requests WHERE composite_key = ?', [compositeKey]);
+        const existing = await db.get('SELECT * FROM requests WHERE composite_key = $1', [compositeKey]);
         if (existing) {
           return res.status(200).json({
             id: existing.id,
@@ -68,7 +68,7 @@ async function createRequest(req, res) {
 async function getRequestById(req, res) {
   try {
     const db = await getDb();
-    const row = await db.get('SELECT * FROM requests WHERE id = ?', [req.params.id]);
+    const row = await db.get('SELECT * FROM requests WHERE id = $1', [req.params.id]);
     if (!row) {
       return res.status(404).json({ error: 'Request not found' });
     }
@@ -81,7 +81,7 @@ async function getRequestById(req, res) {
 async function getQuiz(req, res) {
   try {
     const db = await getDb();
-    const row = await db.get('SELECT * FROM requests WHERE id = ?', [req.params.id]);
+    const row = await db.get('SELECT * FROM requests WHERE id = $1', [req.params.id]);
     if (!row) {
       return res.status(404).json({ error: 'Request not found' });
     }
@@ -93,7 +93,7 @@ async function getQuiz(req, res) {
     let userKeywords = [];
     try {
       userKeywords = await db.all(
-        `SELECT term, meaning FROM user_keywords WHERE user_id = ?`,
+        `SELECT term, meaning FROM user_keywords WHERE user_id = $1`,
         [userId]
       );
     } catch (e) {
@@ -135,11 +135,11 @@ async function updateRequest(req, res) {
     const now = new Date().toISOString();
 
     await db.run(
-      `UPDATE requests SET text = ?, updated_at = ? WHERE id = ?`,
+      `UPDATE requests SET text = $1, updated_at = $2::timestamp WHERE id = $3`,
       [text, now, req.params.id]
     );
 
-    const row = await db.get('SELECT * FROM requests WHERE id = ?', [req.params.id]);
+    const row = await db.get('SELECT * FROM requests WHERE id = $1', [req.params.id]);
     if (!row) {
       return res.status(404).json({ error: 'Request not found' });
     }
